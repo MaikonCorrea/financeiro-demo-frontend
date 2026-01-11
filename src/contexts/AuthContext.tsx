@@ -16,12 +16,7 @@ interface AuthContextType {
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-// CONFIGURAÇÃO DE SEGURANÇA
-// Defina aqui o tempo para deslogar. 
-// Para teste rápido (1 min): 1 * 60 * 1000
-// Para produção (6 horas): 6 * 60 * 60 * 1000
-const INACTIVITY_TIMEOUT = 6 * 60 * 60 * 1000; 
+const INACTIVITY_TIMEOUT = 6 * 60 * 60 * 1000; // 6 horas em milissegundos
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -44,6 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setLoading(false);
       }
     );
+    console.log("AuthContext mounted")
 
     return () => subscription.unsubscribe();
   }, []);
@@ -158,5 +154,6 @@ export function useAuth() {
   if (context === undefined) {
     throw new Error("useAuth must be used within an AuthProvider");
   }
+  
   return context;
 }
